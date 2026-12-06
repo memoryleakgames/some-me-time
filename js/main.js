@@ -8,6 +8,8 @@
   const $ = function (id) { return document.getElementById(id); };
   const canvas = $("game"), ctx = canvas.getContext("2d");
   const pick = function (a) { return a[Math.floor(Math.random() * a.length)]; };
+  // Nature sounds per chapter: evenings in the rain, mornings with birds, the long weekend outdoors, moving in the rain.
+  const SCENES = ["rain", "birds", "breeze", "rain"];
 
   // ---- Saved data (browser only): smt.stars = { week index: best stars } ----
   const store = {
@@ -65,7 +67,7 @@
     const total = Object.keys(stars).reduce(function (s, k) { return s + stars[k]; }, 0);
     $("progress-line").textContent = any ? Object.keys(stars).length + " of " + SMT.WEEKS.length + " weeks · " + total + " ★" : "";
   }
-  function showTitle() { plan = null; SMT.sound.music(false); fillTitle(); show("title"); }
+  function showTitle() { plan = null; SMT.sound.scene(null); SMT.sound.duck(false); fillTitle(); show("title"); }
 
   // ---- Weeks ----
   function showWeeks() {
@@ -105,7 +107,7 @@
     $("bar-kicker").textContent = "Week " + (i + 1) + " of " + SMT.WEEKS.length + " · " + SMT.CHAPTERS[plan.week.ch].name;
     $("bar-week").textContent = plan.week.title;
     say(plan.week.intro, "happy");
-    SMT.sound.music(true); SMT.sound.duck(false);
+    SMT.sound.music(true); SMT.sound.duck(false); SMT.sound.scene(SCENES[plan.week.ch]);
     show("play"); refreshButtons();
   }
   function refreshButtons() {
@@ -369,7 +371,13 @@
   $("save-btn").addEventListener("click", saveImage);
   [["undo-btn", TX.undo], ["reset-btn", TX.reset], ["done-btn", TX.done], ["resume-btn", TX.resume], ["m-weeks-btn", TX.weeksBtn], ["quit-btn", TX.quit]]
     .forEach(function (b) { $(b[0]).textContent = b[1]; });
-  document.addEventListener("visibilitychange", function () { if (document.hidden) SMT.sound.music(false); else if (state === "play" || state === "playback") SMT.sound.music(true); });
+  document.addEventListener("visibilitychange", function () { SMT.sound.sleep(document.hidden); });
+  // Browsers only allow sound after a tap or key press: start the music on the first one, wherever it lands.
+  function firstTouch() {
+    window.removeEventListener("pointerdown", firstTouch, true); window.removeEventListener("keydown", firstTouch, true);
+    SMT.sound.unlock(); SMT.sound.music(true);
+  }
+  window.addEventListener("pointerdown", firstTouch, true); window.addEventListener("keydown", firstTouch, true);
 
   // ---- Title backdrop: self-care blocks drifting past ----
   const drift = Object.keys(TX.items).map(function (id, i) { return { id: id, x: (i * 137) % 100 / 100, y: (i * 61) % 100 / 100, s: 0.6 + ((i * 37) % 10) / 20 }; });

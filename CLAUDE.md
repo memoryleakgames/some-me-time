@@ -2,8 +2,9 @@
 
 Studio-wide rules (stack, look, palette, tone, git) are in `../CLAUDE.md`. This file adds game-specific detail.
 Replaces Self-Care Speedrun (owner, 6 Dec 2026: its 5-second timer made it unreadable; "speedrun is the wrong
-approach"). Planned repo `memoryleakgames/some-me-time`, served at https://memoryleakgames.com/some-me-time/ (not
-created yet: ask first). At launch the old /self-care-speedrun/ page should send people here.
+approach"). Repo `memoryleakgames/some-me-time` (public, created 6 Dec 2026), served by GitHub Pages from `main` at
+https://memoryleakgames.com/some-me-time/, so pushing to `main` publishes: ask first. The old /self-care-speedrun/
+page redirects here. The home page card uses `images/home-card.png` (copy it to the site again after re-rendering).
 `DESIGN.md` summarises the design the owner approved on 6 Dec 2026
 (full doc: https://claude.ai/artifact/ChXxAzu4XJJwnwzqdgkUCe); change it when the rules change.
 
@@ -31,7 +32,10 @@ Classic scripts sharing `window.SMT`; load order writing, audio, draw, plan, wee
   `face`, `rr`…).
 - `js/board.js` – `SMT.Board`: layout (tall / wide / compact), the calendar, tray, rule cards, Bloop's bubble or toast,
   hit testing. `drawCalendar` and `geom` are reused by the share card.
-- `js/audio.js` – Web Audio: slow spa loop, pick / place / back / bonk / chime sounds. Mute in `smt.muted`.
+- `js/audio.js` – Web Audio, all synthesized: an ambient music loop (8-second pad chords, random pentatonic bells, a
+  generated room reverb), a nature bed per chapter (`scene`: rain, birds, breeze; `SCENES` in main.js), soft effects.
+  Music starts on the first tap or key press anywhere. iPhone silent-switch fix in `unlock()` (audioSession
+  "playback" plus a silent looping <audio>). Mute in `smt.muted`.
 - `js/card.js` – `SMT.drawShare` (1080x1080 per week), `SMT.drawPreview` (1200x630 link preview / 1200x675 home card,
   week 17 solved by `SMT.solve`).
 - `js/main.js` – screens (body class `st-*`), pointer (tap, drag) and keyboard input, the week playing out, saving,
