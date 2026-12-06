@@ -1,0 +1,16 @@
+{
+  "name": "Some Me-Time",
+  "short_name": "Me-Time",
+  "description": "Fit some me-time into a week that doesn't want you to.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#FFFAF2",
+  "theme_color": "#FFFAF2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

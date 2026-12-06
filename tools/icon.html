@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<!-- Some Me-Time home-screen icons: Bloop, the Unwindr coach, in front of a little pastel calendar.
+     ?s=size, &bg=0 for transparent. Rendered by tools/make_images.py. -->
+<html><head><meta charset="utf-8"><style>html,body{margin:0;background:transparent}canvas{display:block}</style></head>
+<body><canvas id="c"></canvas>
+<script>window.SMT = {};</script>
+<script src="../js/draw.js"></script>
+<script>
+  const q = new URLSearchParams(location.search), s = +(q.get("s") || 512), bg = q.get("bg") !== "0";
+  const cv = document.getElementById("c"); cv.width = cv.height = s;
+  const ctx = cv.getContext("2d"), D = SMT.D, u = s / 100;
+  ctx.scale(u, u);
+  if (bg) {
+    ctx.fillStyle = D.col("cream"); ctx.fillRect(0, 0, 100, 100);
+    D.blob(ctx, 90, 90, 30, D.col("peach", 0.8), 3, 0, 0.08);
+    // A calendar card: three columns with blocks
+    D.fillRR(ctx, 10, 12, 62, 56, 7, D.col("white"));
+    D.fillRR(ctx, 10, 12, 62, 11, 7, D.col("lav"));
+    ctx.fillStyle = D.col("lav"); ctx.fillRect(10, 18, 62, 5);
+    [[14, 27, 16, 22, "lav"], [32, 27, 18, 12, "mint"], [32, 41, 18, 22, "butter"], [52, 27, 16, 10, "peach"], [14, 51, 16, 12, "mint"]]
+      .forEach(function (b) { D.fillRR(ctx, b[0], b[1], b[2], b[3], 3, D.col(b[4])); });
+    D.bloop(ctx, 66, 66, 24, 0, "happy");
+  } else {
+    D.bloop(ctx, 50, 50, 44, 0, "happy");
+  }
+</script></body></html>

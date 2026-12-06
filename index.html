@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>Some Me-Time · MemoryLeak Games</title>
+  <meta name="description" content="A calm planning puzzle: fit an endless wellness list into a jammed week. No timers. Twenty weeks, four life events.">
+  <meta name="theme-color" content="#FFFAF2">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon-32.png">
+
+  <link rel="canonical" href="https://memoryleakgames.com/some-me-time/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://memoryleakgames.com/some-me-time/">
+  <meta property="og:title" content="Some Me-Time">
+  <meta property="og:description" content="Fit some me-time into a week that doesn't want you to.">
+  <meta property="og:image" content="https://memoryleakgames.com/some-me-time/images/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Some Me-Time: a pastel week calendar packed with work, plans and self-care blocks like a bubble bath and a cold plunge.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Some Me-Time">
+  <meta name="twitter:description" content="Fit some me-time into a week that doesn't want you to.">
+  <meta name="twitter:image" content="https://memoryleakgames.com/some-me-time/images/social-card.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css?v=1">
+</head>
+<body class="st-title">
+  <canvas id="game" aria-label="Some Me-Time: the week's calendar"></canvas>
+
+  <!-- Play bar (frame): menu, which week, undo / reset / done, sound -->
+  <header class="bar" id="bar" hidden>
+    <button type="button" class="sq-btn" id="menu-btn" aria-label="Menu">☰</button>
+    <p class="bar-title"><small id="bar-kicker"></small><b id="bar-week"></b></p>
+    <div class="acts" id="acts">
+      <button type="button" class="btn small" id="undo-btn"></button>
+      <button type="button" class="btn small" id="reset-btn"></button>
+      <button type="button" class="btn small primary" id="done-btn"></button>
+    </div>
+  </header>
+  <div class="corner-btns">
+    <button type="button" class="sq-btn" id="mute-btn" aria-pressed="false" aria-label="Sound on">♪</button>
+  </div>
+  <p class="sr-only" id="live" aria-live="polite"></p>
+
+  <!-- Title -->
+  <section class="screen" id="s-title">
+    <div class="card title-card">
+      <div class="tc-text">
+        <p class="kicker">MemoryLeak Games presents</p>
+        <h1 id="t-title"></h1>
+        <p class="dek" id="t-dek"></p>
+        <p class="how" id="t-how"></p>
+        <p class="keys" id="t-keys"></p>
+      </div>
+      <div class="tc-btns">
+        <button type="button" class="btn primary" id="play-btn"></button>
+        <button type="button" class="btn" id="weeks-btn"></button>
+        <p class="fine" id="progress-line"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Weeks -->
+  <section class="screen" id="s-weeks" hidden>
+    <div class="card list-card">
+      <div class="c-head">
+        <h2 id="w-title"></h2>
+        <p class="dek" id="w-dek"></p>
+      </div>
+      <div class="w-list" id="w-list"></div>
+      <div class="c-foot">
+        <p class="fine" id="w-saved"></p>
+        <button type="button" class="btn" id="w-back">Back</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Menu (pause) -->
+  <section class="screen" id="s-menu" hidden>
+    <div class="card small-card">
+      <div class="tc-text">
+        <h2 id="m-title"></h2>
+        <p class="how" id="m-line"></p>
+      </div>
+      <div class="tc-btns">
+        <button type="button" class="btn primary" id="resume-btn"></button>
+        <button type="button" class="btn" id="m-weeks-btn"></button>
+        <button type="button" class="btn" id="quit-btn"></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Results -->
+  <section class="screen" id="s-results" hidden>
+    <div class="card results-card">
+      <div class="tc-text">
+        <p class="kicker" id="r-kicker"></p>
+        <p class="stars" id="r-stars" aria-hidden="true"></p>
+        <h2 id="r-name"></h2>
+        <p class="r-stats" id="r-stats"></p>
+        <p class="how" id="r-line"></p>
+      </div>
+      <div class="tc-btns">
+        <button type="button" class="btn primary" id="next-btn"></button>
+        <button type="button" class="btn" id="share-btn">Share ▶</button>
+        <button type="button" class="btn" id="save-btn">Save image</button>
+        <button type="button" class="btn small" id="again-btn"></button>
+        <button type="button" class="btn small" id="r-weeks-btn"></button>
+        <p class="status" id="r-status" role="status"></p>
+      </div>
+    </div>
+    <canvas id="share-card" width="1080" height="1080" hidden></canvas>
+  </section>
+
+  <script src="js/writing.js?v=1"></script>
+  <script src="js/audio.js?v=1"></script>
+  <script src="js/draw.js?v=1"></script>
+  <script src="js/plan.js?v=1"></script>
+  <script src="js/weeks.js?v=1"></script>
+  <script src="js/board.js?v=1"></script>
+  <script src="js/card.js?v=1"></script>
+  <script src="js/main.js?v=1"></script>
+  <script src="https://memoryleakgames.com/brand/arcade-bar.js" data-mode="corner" data-corner="top-left" defer></script>
+  <script src="https://memoryleakgames.com/brand/home-screen-tip.js" defer></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "4a791e67596e4e0abd8a92e2fd5c1e85"}'></script>
+</body>
+</html>
