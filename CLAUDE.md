@@ -10,7 +10,7 @@ page redirects here. The home page card uses `images/home-card.png` (copy it to 
 
 ## What it is
 A calm, untimed planning puzzle inside **Unwindr**, a pushy pastel wellness app with a blob coach, **Bloop**. Each of
-20 hand-made weeks (4 chapters: a normal week, new job, wedding season, moving flat) is a calendar with fixed blocks
+20 hand-made weeks (4 chapters: a normal week, new job, wedding season, new apartment) is a calendar with fixed blocks
 (work, chores, plans). Fit the tray of self-care blocks into the gaps while following Unwindr's rules. The joke: the
 wellness list gets longer and stranger every week. Stars: 1 = Done (no placed block breaks a rule), 2 = every block
 placed, 3 = and one day in view left completely empty. Week 20 (Unwindr Premium) can't all fit: the point is to
