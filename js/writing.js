@@ -24,7 +24,7 @@
     items: {
       water:     { name: "Drink water", noun: "glass of water", emoji: "\u{1F4A7}", line: "One glass. One whole hour. Hydrated." },
       walk:      { name: "Go for a walk", noun: "walk", emoji: "\u{1F6B6}", line: "A walk! Outside! Bloop is so proud." },
-      mum:       { name: "Call your mum", noun: "call to your mum", emoji: "\u{1F4DE}", line: "Mum says hi. Mum says eat something." },
+      mum:       { name: "Call your mom", noun: "call to your mom", emoji: "\u{1F4DE}", line: "Mom says hi. Mom says eat something." },
       early:     { name: "Early night", emoji: "\u{1F634}", line: "In bed by 11. Practically a monk." },
       bath:      { name: "Bubble bath", emoji: "\u{1F6C1}", line: "Two hours in the bath. Pruney and fulfilled." },
       stretch:   { name: "Stretch", emoji: "\u{1F938}", line: "Stretched. Something clicked. Good click." },
@@ -37,7 +37,7 @@
       mealprep:  { name: "Meal prep", emoji: "\u{1F957}", line: "Five identical lunches. Living the dream." },
       affirm:    { name: "Affirmations", emoji: "\u{2728}", line: "You are enough. Unwindr says add more." },
       plunge:    { name: "Cold plunge", emoji: "\u{1F9CA}", line: "Cold plunge. Your soul left briefly. It's back." },
-      sauna:     { name: "Sauna", emoji: "\u{1F525}", line: "Sauna, straight after. Thawed and confused." },
+      sauna:     { name: "Sauna", emoji: "\u{1F525}", line: "Sauna, right after. Thawed and confused." },
       soundbath: { name: "Sound bath", emoji: "\u{1F514}", line: "A sound bath. Lying down while someone hits a bowl." },
       skincare:  { name: "10-step skincare", emoji: "\u{1F9F4}", line: "Ten steps. Two hours. Glowing, technically." },
       forest:    { name: "Forest bathing", emoji: "\u{1F332}", line: "Three hours in a forest. A squirrel judged you." },
@@ -53,7 +53,7 @@
 
     // Fixed blocks: what each kind is called (screen readers and the legend).
     kinds: { work: "Work", chores: "Chores", plans: "Plans", meeting: "Meeting", wedding: "Wedding", move: "Moving" },
-    kindStuff: { work: "work", chores: "chores", plans: "plans", meeting: "a meeting", wedding: "wedding things", move: "moving jobs" },
+    kindStuff: { work: "work", chores: "chores", plans: "plans", meeting: "a meeting", wedding: "wedding things", move: "moving chores" },
 
     // Rule cards for week `w`. `n(id)` is an item's name. Hours come from SMT.hourLabel.
     rule: function (r, w) {
@@ -68,10 +68,10 @@
         case "weekday": return n(r.item) + ": weekdays only.";
         case "afterTag": return "No " + noun(r.item) + " the morning after drinks.";
         case "beforeKind": return "Nothing relaxing in the hour before a meeting. Too risky.";
-        case "afterKind": return n(r.item) + ": not straight after " + lc(SMT.TEXT.kinds[r.kind]) + ".";
+        case "afterKind": return n(r.item) + ": not right after " + lc(SMT.TEXT.kinds[r.kind]) + ".";
         case "apart": return "The " + noun(r.a) + " and the " + noun(r.b) + " on different days.";
         case "together": return n(r.a) + " needs a " + noun(r.b) + " the same day.";
-        case "follows": return n(r.b) + " straight after the " + noun(r.a) + ".";
+        case "follows": return n(r.b) + " right after the " + noun(r.a) + ".";
         case "spread": return "One " + noun(r.item) + " a day, max.";
         case "notWithKind": return "No " + noun(r.item) + " on a day with " + SMT.TEXT.kindStuff[r.kind] + ".";
       }
@@ -87,8 +87,8 @@
 
     // Bloop, while you plan. Picked at random.
     bloop: {
-      place: ["Ooh, lovely.", "Booked. No take-backs. (Take-backs allowed.)", "That's going in the journal.", "Self-care, scheduled. As nature intended.", "Gorgeous use of a Tuesday-shaped gap.", "Bloop approves. Bloop always approves."],
-      back: ["Back in the tray. No judgement. Some judgement.", "Changed your mind? Very mindful.", "Unscheduled. Bloop felt that."],
+      place: ["Ooh, love it.", "Booked. No take-backs. (Take-backs allowed.)", "That's going in the journal.", "Self-care, scheduled. As nature intended.", "Gorgeous use of a Tuesday-shaped gap.", "Bloop approves. Bloop always approves."],
+      back: ["Back in the tray. No judgment. Some judgment.", "Changed your mind? Very mindful.", "Unscheduled. Bloop felt that."],
       noFit: ["That won't fit there. It's a whole hour too long.", "No room there. Try a bigger gap.", "That slot's taken. Life got there first."],
       broken: "Bloop's checked the rules: ",
       allIn: ["Everything's in! Now, can you leave one {free} completely empty?", "All booked. A totally empty {free} would be the real flex."],
@@ -109,8 +109,8 @@
       lines: [
         "",
         "Some self-care didn't fit. Unwindr will mention it. Daily.",
-        "Every single thing, fitted in. You're exhausted, but well.",
-        "Everything fitted in, and a whole {free} of nothing. Bloop doesn't understand it, but respects it."
+        "You fit in every single thing. You're exhausted, but well.",
+        "You fit it all in, and kept a whole {free} of nothing. Bloop doesn't understand it, but respects it."
       ],
       finale: "Twenty-two kinds of self-care don't fit in a week. Nobody could. Bloop has thought about it, and Bloop thinks you rested anyway.",
       placed: function (a, b) { return a + " of " + b + " self-care blocks"; },
@@ -124,7 +124,7 @@
 
     share: {
       line: function (n, title, placed, total, stars, freeDay) {
-        let s = "Some Me-Time, week " + n + " (" + title + "): fitted in " + placed + " of " + total + " self-care tasks";
+        let s = "Some Me-Time, week " + n + " (" + title + "): I fit in " + placed + " of " + total + " self-care tasks";
         if (freeDay) s += " and kept " + freeDay + " free";
         return s + ". " + "★".repeat(stars) + "☆".repeat(3 - stars);
       },
